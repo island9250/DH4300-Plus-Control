@@ -1,0 +1,123 @@
+{
+  "model": {
+    "id": "ugreen,dh4300-plus",
+    "name": "UGREEN DH4300 Plus"
+  },
+  "disk_ports": ["ata4", "ata3", "ata2", "ata1"],
+  "led": [
+    {
+      "name": "POWER-LED",
+      "sysfs": "white:power",
+      "trigger": "default-on"
+    },
+    {
+      "name": "POWER-LED-ALERT",
+      "sysfs": "red:power",
+      "trigger": "none",
+      "default": 0
+    },
+    {
+      "name": "LAN-LED",
+      "sysfs": "white:lan",
+      "trigger": "default-on"
+    },
+    {
+      "name": "LAN-LED-ALERT",
+      "sysfs": "red:lan",
+      "trigger": "none",
+      "default": 0
+    },
+    {
+      "name": "DISK1-LED",
+      "sysfs": "white:disk-1",
+      "trigger": "ata4",
+      "default": 0
+    },
+    {
+      "name": "DISK1-LED-ALERT",
+      "sysfs": "red:disk-1",
+      "trigger": "none",
+      "default": 0
+    },
+    {
+      "name": "DISK2-LED",
+      "sysfs": "white:disk-2",
+      "trigger": "ata3",
+      "default": 0
+    },
+    {
+      "name": "DISK2-LED-ALERT",
+      "sysfs": "red:disk-2",
+      "trigger": "none",
+      "default": 0
+    },
+    {
+      "name": "DISK3-LED",
+      "sysfs": "white:disk-3",
+      "trigger": "ata2",
+      "default": 0
+    },
+    {
+      "name": "DISK3-LED-ALERT",
+      "sysfs": "red:disk-3",
+      "trigger": "none",
+      "default": 0
+    },
+    {
+      "name": "DISK4-LED",
+      "sysfs": "white:disk-4",
+      "trigger": "ata1",
+      "default": 0
+    },
+    {
+      "name": "DISK4-LED-ALERT",
+      "sysfs": "red:disk-4",
+      "trigger": "none",
+      "default": 0
+    }
+  ],
+  "fan": {
+    "driver": "pwm-fan",
+    "hwmon_name": "pwmfan",
+    "pwm": "pwm1",
+    "rpm": "fan1_input",
+    "enable": "pwm1_enable",
+    "min_pwm_start": 38,
+    "cooling_levels": [
+      0,
+      72,
+      117,
+      162,
+      229,
+      255
+    ],
+    "trip_temperatures_c": [
+      45,
+      55,
+      65,
+      80,
+      90
+    ]
+  },
+  "power": {
+    "rtc": "rtc0",
+    "wakealarm": "/sys/class/rtc/rtc0/wakealarm",
+    "net_interface": "enp1s0",
+    "ac_recovery": false,
+    "bios": false
+  },
+  "capabilities": {
+    "rgb": false,
+    "hardware_dimming": false,
+    "software_pwm": true,
+    "colors": [
+      "off",
+      "white",
+      "red",
+      "both"
+    ],
+    "fan_rpm": true,
+    "fan_pwm": true,
+    "rtc_wake": true
+  }
+}

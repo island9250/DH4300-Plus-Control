@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DH4300 Plus Control</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark"><img src="images/dh4300-plus.png" alt="UGREEN DH4300 Plus"></div>
+      <div><b>DH4300 Plus Control</b><span>飞牛硬件控制台 · ARM</span></div>
+    </div>
+    <div class="nav-label">控制台</div>
+    <nav class="nav" id="nav">
+      <button data-page="overview" class="active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>概览</span></button>
+      <button data-page="lighting"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>灯光控制</span></button>
+      <button data-page="monitor"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>硬件监控</span></button>
+      <button data-page="fan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5c1-4 4-5 5.5-3.5S18 11 14 12M14.5 12c4 1 5 4 3.5 5.5S13 18 12 14M12 14.5c-1 4-4 5-5.5 3.5S6 13 10 12M9.5 12c-4-1-5-4-3.5-5.5S11 6 12 10"/></svg><span>风扇管理</span></button>
+      <button data-page="power"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></svg><span>电源管理</span></button>
+      <div class="nav-label">系统</div>
+      <button data-page="devices"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg><span>设备与诊断</span></button>
+      <button data-page="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>关于</span></button>
+    </nav>
+    <div class="side-foot"><span class="dot"></span><span id="sideStatus">连接中…</span><br><span id="sideVersion" style="margin-left:13px">v0.1.0 / aarch64</span></div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div class="tb-head">
+        <h1 id="pageTitle">概览</h1>
+        <p id="pageSub">机型已精确识别，硬件接口由内核 sysfs 提供。</p>
+      </div>
+      <span class="spacer"></span>
+      <span class="chip blue" id="modelChip">UGREEN DH4300 Plus</span>
+      <span class="chip" id="platformChip">RK3588 · ARM64</span>
+      <span class="chip green" id="daemonChip">服务运行中</span>
+      <div class="preview-tag" id="connTag">连接中…</div>
+    </div>
+    <div class="content"><div id="view"></div></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-mask" id="mask">
+  <div class="modal"><h3 id="mTitle">确认操作</h3><p id="mDesc"></p>
+    <div class="btn-row" style="justify-content:flex-end"><button class="btn" data-action="modal-cancel">取消</button><button class="btn danger" data-action="modal-confirm">确认</button></div>
+  </div>
+</div>
+<div class="adv-mask" id="advMask">
+  <div class="adv-panel">
+    <div class="adv-head"><div><h3 id="advTitle">高级设置</h3><p id="advSub"></p></div>
+      <button class="adv-x" data-action="adv-close" aria-label="关闭">&times;</button></div>
+    <div class="adv-body" id="advBody"></div>
+    <div class="adv-foot"><button class="btn primary" data-action="adv-close">完成</button></div>
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

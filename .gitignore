@@ -1,0 +1,20 @@
+# build output / release artefacts
+dist/
+*.fpk
+*.fpk.sha256
+*.zip
+
+# runtime state (never inside the repo, listed for safety)
+var/
+*.log
+
+# python
+__pycache__/
+*.py[cod]
+
+# local tooling / notes
+.workbuddy/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

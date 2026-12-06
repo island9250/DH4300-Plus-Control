@@ -1,0 +1,137 @@
+{
+  "schema": 3,
+  "mode": {
+    "global": "smart"
+  },
+  "leds": {
+    "power": {
+      "color": "white",
+      "effect": "default",
+      "brightness": 100,
+      "period": 0,
+      "enabled": true,
+      "smart": true,
+      "custom": false
+    },
+    "lan": {
+      "color": "white",
+      "effect": "default",
+      "brightness": 100,
+      "period": 0,
+      "enabled": true,
+      "smart": true,
+      "custom": false
+    },
+    "disk1": {
+      "color": "white",
+      "effect": "default",
+      "brightness": 100,
+      "period": 0,
+      "enabled": true,
+      "smart": true,
+      "custom": false
+    },
+    "disk2": {
+      "color": "white",
+      "effect": "default",
+      "brightness": 100,
+      "period": 0,
+      "enabled": true,
+      "smart": true,
+      "custom": false
+    },
+    "disk3": {
+      "color": "white",
+      "effect": "default",
+      "brightness": 100,
+      "period": 0,
+      "enabled": true,
+      "smart": true,
+      "custom": false
+    },
+    "disk4": {
+      "color": "white",
+      "effect": "default",
+      "brightness": 100,
+      "period": 0,
+      "enabled": true,
+      "smart": true,
+      "custom": false
+    }
+  },
+  "activity": {
+    "enabled": true,
+    "disk_threshold_mb": 20,
+    "net_threshold_mb": 50,
+    "max_hz": 4,
+    "blink_hz": 2,
+    "min_disk_mb": 0.5,
+    "hold_seconds": 0.4
+  },
+  "fan": {
+    "mode": "kernel",
+    "fixed_pwm": 128,
+    "curve": [
+      [
+        35,
+        0
+      ],
+      [
+        45,
+        72
+      ],
+      [
+        55,
+        117
+      ],
+      [
+        65,
+        162
+      ],
+      [
+        75,
+        229
+      ],
+      [
+        85,
+        255
+      ]
+    ],
+    "min_pwm": 72,
+    "force_full_temp": 75,
+    "release_temp": 70,
+    "interval": 2
+  },
+  "power": {
+    "rtc_enabled": false,
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "wake_time": "07:30",
+    "shutdown_enabled": false,
+    "shutdown_time": "23:30"
+  },
+  "monitor": {
+    "interval": 10,
+    "history": 180
+  },
+  "health": {
+    "iface": "enp1s0",
+    "internet_hosts": [
+      "223.5.5.5",
+      "114.114.114.114"
+    ],
+    "internet_port": 53,
+    "internet_timeout": 0.6,
+    "internet_interval": 10,
+    "smart_interval": 60,
+    "boot_seconds": 120,
+    "critical_temp_c": 90,
+    "fault_on_degraded": false,
+    "critical_units": []
+  }
+}

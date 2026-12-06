@@ -1,0 +1,72 @@
+#!/bin/bash
+# fnOS application lifecycle controller
+APP_NAME="App.Native.DH4300Plus"
+APP_ROOT="${TRIM_APPDEST:-/var/apps/${APP_NAME}}"
+VAR_DIR="${TRIM_PKGVAR:-${APP_ROOT}/var}"
+SERVER_DIR=""
+for d in "${APP_ROOT}/server" "${APP_ROOT}/target/server"; do
+    [[ -f "${d}/daemon.py" ]] && SERVER_DIR="$d" && break
+done
+SERVER_DIR="${SERVER_DIR:-${APP_ROOT}/server}"
+PY="$(command -v python3 || printf /usr/bin/python3)"
+RUN_DIR="${VAR_DIR}/run"
+LOG_DIR="${VAR_DIR}/log"
+PID_FILE="${RUN_DIR}/daemon.pid"
+LOG_FILE="${LOG_DIR}/app.log"
+mkdir -p "$RUN_DIR" "$LOG_DIR"
+export APP_NAME APP_ROOT VAR_DIR SERVER_DIR
+
+# Find live daemons by process name + command line. This survives fnOS App
+# Center relocating var/ (a symlink) and a stale or missing pid file.
+list_daemons() {
+    ps -eo pid=,comm=,args= 2>/dev/null | awk -v app="$APP_NAME" \
+        '$2 ~ /^python/ && index($0, "/daemon.py") > 0 && index($0, app) > 0 { print $1 }'
+}
+
+case "${1:-}" in
+start)
+    # Idempotent fallback: covers manual deploys and service restarts that do
+    # not go through the fnOS install/upgrade callbacks.
+    if [[ -f "$SERVER_DIR/sync_boot_board.py" ]]; then
+        "$PY" "$SERVER_DIR/sync_boot_board.py" >> "$LOG_FILE" 2>&1 || true
+    fi
+    existing="$(list_daemons)"
+    if [[ -n "$existing" ]]; then
+        printf '%s\n' "$(printf '%s\n' "$existing" | head -n 1)" > "$PID_FILE"
+        exit 0
+    fi
+    "$PY" "$SERVER_DIR/dh4300.py" --check >> "$LOG_FILE" 2>&1 || true
+    nohup "$PY" "$SERVER_DIR/daemon.py" >> "$LOG_FILE" 2>&1 &
+    printf '%s\n' "$!" > "$PID_FILE"
+    sleep 1.5
+    live="$(list_daemons)"
+    [[ -z "$live" ]] && exit 1
+    printf '%s\n' "$(printf '%s\n' "$live" | head -n 1)" > "$PID_FILE"
+    exit 0
+    ;;
+stop)
+    for pid in $(list_daemons); do
+        kill -TERM "$pid" 2>/dev/null || true
+    done
+    for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+        [[ -z "$(list_daemons)" ]] && break
+        sleep 0.2
+    done
+    for pid in $(list_daemons); do
+        kill -KILL "$pid" 2>/dev/null || true
+    done
+    rm -f "$PID_FILE"
+    # Hand LED triggers, fan PWM and the thermal governor back to the kernel.
+    "$PY" "$SERVER_DIR/dh4300.py" --restore >> "$LOG_FILE" 2>&1 || true
+    exit 0
+    ;;
+status)
+    if [[ -n "$(list_daemons)" ]]; then
+        exit 0
+    fi
+    exit 3
+    ;;
+*)
+    exit 1
+    ;;
+esac

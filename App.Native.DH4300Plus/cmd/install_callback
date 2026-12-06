@@ -1,0 +1,24 @@
+#!/bin/bash
+# fnOS lifecycle hook: install_callback
+APP_NAME="App.Native.DH4300Plus"
+APP_ROOT="${TRIM_APPDEST:-/var/apps/${APP_NAME}}"
+VAR_DIR="${TRIM_PKGVAR:-/var/apps/${APP_NAME}/var}"
+mkdir -p "$VAR_DIR/log" 2>/dev/null || true
+LOG="$VAR_DIR/log/lifecycle.log"
+STAMP="$(date '+%F %T')"
+printf '[%s] install_callback ok app_root=%s\n' "$STAMP" "$APP_ROOT" >> "$LOG" 2>/dev/null || true
+
+# The user-maintained /boot/board.json carries the old (wrong) LED trigger
+# order. Publish our corrected model+led projection on install.
+PY="$(command -v python3 || printf /usr/bin/python3)"
+SYNC=""
+for d in "$APP_ROOT/server" "$APP_ROOT/target/server" "/var/apps/$APP_NAME/server"; do
+    [[ -f "$d/sync_boot_board.py" ]] && SYNC="$d/sync_boot_board.py" && break
+done
+if [[ -n "$SYNC" ]]; then
+    OUT="$("$PY" "$SYNC" 2>&1 | tr '\n' ' ')"
+    printf '[%s] boot_board %s\n' "$STAMP" "$OUT" >> "$LOG" 2>/dev/null || true
+else
+    printf '[%s] boot_board SKIP sync script not found under %s\n' "$STAMP" "$APP_ROOT" >> "$LOG" 2>/dev/null || true
+fi
+exit 0

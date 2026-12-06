@@ -1,0 +1,14 @@
+appname=App.Native.DH4300Plus
+version=0.1.0
+display_name=DH4300 Plus Control
+desc=专为飞牛 fnOS ARM 版上的绿联 DH4300 Plus 打造的硬件控制台。<br><br>支持 12 路板载指示灯（白/红双色）、软件 PWM 灯效与盘位映射；监控 7 路 SoC 与 4 路硬盘温度、风扇转速、网络流量与磁盘活动；提供内核温控、固定 PWM 与自定义风扇曲线；支持 RTC 定时开机与定时关机；另提供兼容性检测、日志与诊断包。ARM 平台无 BIOS/EC，来电自启等能力以应用内检测结果为准。
+platform=arm
+source=thirdparty
+maintainer=DH4300Plus-Control
+distributor=DH4300Plus-Control
+os_min_version=1.2.0600
+ctl_stop=true
+desktop_uidir=ui
+desktop_applaunchname=App.Native.DH4300Plus.Web
+install_type=root
+changelog=0.1.0 首个 ARM 版本：基于 RK3588 标准 sysfs 重写硬件接入层，支持灯光、硬件监控、风扇与电源管理。纯 Python 实现，无 x86 二进制依赖。

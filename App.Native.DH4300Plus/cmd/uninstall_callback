@@ -1,0 +1,7 @@
+#!/bin/bash
+# fnOS lifecycle hook: uninstall_callback
+APP_NAME="App.Native.DH4300Plus"
+VAR_DIR="${TRIM_PKGVAR:-/var/apps/${APP_NAME}/var}"
+mkdir -p "$VAR_DIR/log" 2>/dev/null || true
+printf '[%s] uninstall_callback ok app_root=%s\n' "$(date '+%F %T')" "${TRIM_APPDEST:-/var/apps/$APP_NAME}" >> "$VAR_DIR/log/lifecycle.log" 2>/dev/null || true
+exit 0

@@ -1,0 +1,7 @@
+{
+    "defaults": {
+        "run-as": "root"
+    },
+    "username": "App.Native.DH4300Plus",
+    "groupname": "App.Native.DH4300Plus"
+}
